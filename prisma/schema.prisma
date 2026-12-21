@@ -1,0 +1,154 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String         @id @default(cuid())
+  telegramId      String         @unique
+  firstName       String
+  lastName        String?
+  username        String?
+  photoUrl        String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  
+  testAttempts    TestAttempt[]
+  certificates    Certificate[]
+  
+  @@index([telegramId])
+}
+
+model Admin {
+  id              String         @id @default(cuid())
+  telegramId      String         @unique
+  createdAt       DateTime       @default(now())
+  
+  @@index([telegramId])
+}
+
+model Slide {
+  id              String         @id @default(cuid())
+  name            String         @unique
+  displayName     String
+  description     String
+  order           Int            @unique
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  
+  questions       Question[]
+  testAttempts    TestAttempt[]
+}
+
+model Question {
+  id              String         @id @default(cuid())
+  slideId         String
+  questionText    String
+  correctAnswer   String
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  
+  slide           Slide          @relation(fields: [slideId], references: [id], onDelete: Cascade)
+  options         QuestionOption[]
+  userAnswers     UserAnswer[]
+  
+  @@index([slideId])
+}
+
+model QuestionOption {
+  id              String         @id @default(cuid())
+  questionId      String
+  optionText      String
+  optionLetter    String         // A, B, C, D
+  
+  question        Question       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  
+  @@index([questionId])
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model TestAttempt {
+  id              String         @id @default(cuid())
+  userId          String
+  slideId         String
+  status          AttemptStatus  @default(IN_PROGRESS)
+  correctAnswers  Int            @default(0)
+  incorrectAnswers Int           @default(0)
+  unanswered      Int            @default(0)
+  totalQuestions  Int
+  percentage      Float          @default(0)
+  timeSpent       Int            @default(0) // seconds
+  startedAt       DateTime       @default(now())
+  completedAt     DateTime?
+  
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slide           Slide          @relation(fields: [slideId], references: [id], onDelete: Cascade)
+  userAnswers     UserAnswer[]
+  certificate     Certificate?
+  
+  @@index([userId])
+  @@index([slideId])
+  @@index([status])
+}
+
+model UserAnswer {
+  id              String         @id @default(cuid())
+  attemptId       String
+  questionId      String
+  selectedAnswer  String?
+  isCorrect       Boolean        @default(false)
+  timeSpent       Int            @default(0) // seconds
+  createdAt       DateTime       @default(now())
+  
+  attempt         TestAttempt    @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question        Question       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  
+  @@index([attemptId])
+  @@index([questionId])
+}
+
+enum CertificateType {
+  RED
+  BLUE
+  GOLD
+}
+
+model Certificate {
+  id              String         @id @default(cuid())
+  userId          String
+  attemptId       String         @unique
+  certificateType CertificateType
+  certificateId   String         @unique
+  percentage      Float
+  correctAnswers  Int
+  totalQuestions  Int
+  slideName       String
+  userName        String
+  createdAt       DateTime       @default(now())
+  
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attempt         TestAttempt    @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([certificateId])
+}
+
+model Announcement {
+  id              String         @id @default(cuid())
+  message         String
+  sentBy          String
+  sentAt          DateTime       @default(now())
+  recipientCount  Int            @default(0)
+}
