@@ -14,7 +14,7 @@ export default function HomePage() {
     const initTelegramAuth = async () => {
       try {
         // Wait for Telegram WebApp to load
-        await new Promise(resolve => setTimeout(resolve, 500));
+        await new Promise(resolve => setTimeout(resolve, 1500));
 
         if (typeof window === 'undefined' || !window.Telegram?.WebApp) {
           setError('Telegram WebApp SDK yuklanmadi. Iltimos, Telegram orqali kirishni qayta urinib ko\'ring.');
