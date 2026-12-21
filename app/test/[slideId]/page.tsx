@@ -54,8 +54,8 @@ export default function TestPage() {
     // Telegram Mini App visibility
     if (typeof window !== 'undefined' && window.Telegram?.WebApp) {
       const tg = window.Telegram.WebApp;
-      tg.onEvent('viewportChanged', (data: any) => {
-        if (!data.isExpanded) {
+      tg.onEvent('viewportChanged', () => {
+        if (!tg.isExpanded) {
           handleVisibilityChange();
         }
       });
