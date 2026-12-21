@@ -20,9 +20,9 @@ export async function GET(request: NextRequest) {
     const where = search
       ? {
           OR: [
-            { firstName: { contains: search, mode: 'insensitive' as const } },
-            { lastName: { contains: search, mode: 'insensitive' as const } },
-            { username: { contains: search, mode: 'insensitive' as const } },
+            { firstName: { contains: search } },
+            { lastName: { contains: search } },
+            { username: { contains: search } },
             { telegramId: { contains: search } },
           ],
         }
