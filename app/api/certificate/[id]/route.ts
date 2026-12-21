@@ -18,28 +18,24 @@ export async function GET(
       );
     }
 
-    // Generate certificate image
-    const buffer = await generateCertificate({
-      userName: certificate.userName,
-      slideName: certificate.slideName,
-      correctAnswers: certificate.correctAnswers,
-      totalQuestions: certificate.totalQuestions,
-      percentage: certificate.percentage,
-      certificateId: certificate.certificateId,
-      date: certificate.createdAt,
-      type: certificate.certificateType,
-    });
-
-    return new NextResponse(buffer, {
-      headers: {
-        'Content-Type': 'image/png',
-        'Content-Disposition': `attachment; filename="certificate-${params.id}.png"`,
-      },
+    // Return certificate data as JSON for now
+    // Frontend will render it as HTML
+    return NextResponse.json({
+      certificate: {
+        userName: certificate.userName,
+        slideName: certificate.slideName,
+        correctAnswers: certificate.correctAnswers,
+        totalQuestions: certificate.totalQuestions,
+        percentage: certificate.percentage,
+        certificateId: certificate.certificateId,
+        date: certificate.createdAt,
+        type: certificate.certificateType,
+      }
     });
   } catch (error) {
-    console.error('Error generating certificate:', error);
+    console.error('Error fetching certificate:', error);
     return NextResponse.json(
-      { error: 'Failed to generate certificate' },
+      { error: 'Failed to fetch certificate' },
       { status: 500 }
     );
   }
