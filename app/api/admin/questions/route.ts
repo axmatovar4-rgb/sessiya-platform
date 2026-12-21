@@ -25,7 +25,6 @@ export async function GET(request: NextRequest) {
     if (search) {
       where.questionText = {
         contains: search,
-        mode: 'insensitive' as const,
       };
     }
 
