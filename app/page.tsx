@@ -5,14 +5,6 @@ import { useRouter } from 'next/navigation';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import Logo from '@/components/Logo';
 
-declare global {
-  interface Window {
-    Telegram?: {
-      WebApp: any;
-    };
-  }
-}
-
 export default function HomePage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(true);
