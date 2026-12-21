@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { IoTrophy, IoBook, IoCertificate, IoHome, IoCalendar, IoTime } from 'react-icons/io5';
+import { IoTrophy, IoBook, IoRibbon, IoHome, IoCalendar, IoTime } from 'react-icons/io5';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
@@ -120,7 +120,7 @@ export default function ProfilePage() {
             </Card>
             <Card className="bg-gradient-to-br from-yellow-500/20 to-yellow-600/20 border-yellow-500/30">
               <div className="text-center">
-                <IoCertificate className="w-8 h-8 mx-auto mb-2 text-yellow-400" />
+                <IoRibbon className="w-8 h-8 mx-auto mb-2 text-yellow-400" />
                 <p className="text-3xl font-bold">{statistics.totalCertificates}</p>
                 <p className="text-sm text-gray-400 mt-1">Sertifikatlar</p>
               </div>
